@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Secret Every Telecom Giant Doesn't Want You to Discover</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Heebo', sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section - Halbert Style Hook */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000" width="1200" height="600"/><circle fill="%23333" cx="200" cy="100" r="50" opacity="0.3"/><circle fill="%23555" cx="800" cy="200" r="80" opacity="0.2"/><circle fill="%23777" cx="400" cy="400" r="60" opacity="0.4"/></svg>');
+            color: white;
+            padding: 60px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .shock-headline {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,107,107,0.5); }
+            to { text-shadow: 0 0 30px rgba(255,107,107,0.8), 0 0 40px rgba(254,202,87,0.3); }
+        }
+        
+        .subheadline {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: #f1f1f1;
+            max-width: 600px;
+        }
+        
+        .curiosity-hook {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        
+        .cta-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 20px 0;
+            display: inline-block;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.6);
+        }
+        
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.7s;
+        }
+        
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+        
+        /* Problem Agitation - Schwartz Style */
+        .problem-section {
+            background: #fff;
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2c2c2c;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            border-radius: 2px;
+        }
+        
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .pain-point {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .pain-point:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pain-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .pain-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c2c2c;
+        }
+        
+        .pain-description {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        /* Solution Section */
+        .solution-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .solution-feature {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            display: block;
+            background: linear-gradient(45deg, #feca57, #48dbfb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .feature-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+        
+        /* Social Proof Section */
+        .social-proof {
+            background: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .testimonial {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: #2c2c2c;
+        }
+        
+        /* Urgency Section - Halbert FOMO Technique */
+        .urgency-section {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .urgency-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(-50px) translateY(-50px); }
+            100% { transform: translateX(0px) translateY(0px); }
+        }
+        
+        .urgency-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .countdown-timer {
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 20px 0;
+            background: rgba(0,0,0,0.3);
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        /* Final CTA Section */
+        .final-cta {
+            background: #2c2c2c;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-secondary {
+            background: transparent;
+            border: 3px solid #feca57;
+            color: #feca57;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-secondary:hover {
+            background: #feca57;
+            color: #2c2c2c;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 0 60px;
+            }
+            
+            .shock-headline {
+                font-size: 2rem;
+            }
+            
+            .subheadline {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .solution-grid,
+            .pain-points {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="shock-headline">
+                    When You Land in Tokyo at 3 AM<br>
+                    Your Phone Still Works Like You're Home
+                </h1>
+                
+                <p class="subheadline">
+                    While others pay thousands to telecom giants and juggle 5 different apps... 
+                    you get everything with one click.
+                </p>
+                
+                <div class="curiosity-hook">
+                    <strong>⚡ The discovery that embarrasses every telecom giant:</strong><br>
+                    How to turn any device in the world into your home phone - same number, same quality, 
+                    at 1/10th the price you're paying today.
+                </div>
+                
+                <a href="#get-started" class="cta-primary pulse">
+                    Get Early Access - FREE
+                </a>
+                
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 15px;">
+                    * Join the waitlist • Get notified first • Exclusive beta pricing
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Agitation Section -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title">Why Are You Still Suffering From These Problems?</h2>
+            
+            <div class="pain-points">
+                <div class="pain-point">
+                    <span class="pain-icon">💸</span>
+                    <h3 class="pain-title">Roaming Fees That Kill Your Budget</h3>
+                    <p class="pain-description">
+                        $200 for a week abroad? Telecom companies profit from your pain 
+                        and you pay through the nose for it.
+                    </p>
+                </div>
+                
+                <div class="pain-point">
+                    <span class="pain-icon">📞</span>
+                    <h3 class="pain-title">Numbers That Change Every Trip</h3>
+                    <p class="pain-description">
+                        Your clients try to call you and get "number not available"... 
+                        This costs you real business deals.
+                    </p>
+                </div>
+                
+                <div class="pain-point">
+                    <span class="pain-icon">🔄</span>
+                    <h3 class="pain-title">SIM Swapping Like a Maniac</h3>
+                    <p class="pain-description">
+                        At every airport you're hunting for local SIMs, waiting in lines, 
+                        wasting precious hours from vacation or business meetings.
+                    </p>
+                </div>
+                
+                <div class="pain-point">
+                    <span class="pain-icon">📱</span>
+                    <h3 class="pain-title">5 Apps That Don't Talk to Each Other</h3>
+                    <p class="pain-description">
+                        WhatsApp for friends, Skype for work, Telegram for family... 
+                        You become a detective just to find who wrote you where.
+                    </p>
+                </div>
+                
+                <div class="pain-point">
+                    <span class="pain-icon">🌐</span>
+                    <h3 class="pain-title">Internet That Drops and Dies</h3>
+                    <p class="pain-description">
+                        Middle of an important video call and WiFi dies... Meeting canceled, 
+                        deal lost, client moved to competitor.
+                    </p>
+                </div>
+                
+                <div class="pain-point">
+                    <span class="pain-icon">🔒</span>
+                    <h3 class="pain-title">Blocked Sites and Questionable Security</h3>
+                    <p class="pain-description">
+                        Can't access banking, company email, work tools... 
+                        Zero productivity and privacy at risk.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">The Solution That Was Waiting for Someone Smart Like You</h2>
+            
+            <div class="solution-grid">
+                <div class="solution-feature">
+                    <span class="feature-icon">🌍</span>
+                    <h3 class="feature-title">One Number. Entire World.</h3>
+                    <p class="feature-description">
+                        Your number stays with you in every country. Your clients won't even notice 
+                        you're on the other side of the world.
+                    </p>
+                </div>
+                
+                <div class="solution-feature">
+                    <span class="feature-icon">💰</span>
+                    <h3 class="feature-title">Save Thousands Per Year</h3>
+                    <p class="feature-description">
+                        Stop bleeding money on roaming fees. One flat rate covers you 
+                        in 150+ countries with unlimited everything.
+                    </p>
+                </div>
+                
+                <div class="solution-feature">
+                    <span class="feature-icon">⚡</span>
+                    <h3 class="feature-title">Setup in 30 Seconds</h3>
+                    <p class="feature-description">
+                        Download one app. One click. Everything works. 
+                        You don't need to be a tech expert.
+                    </p>
+                </div>
+                
+                <div class="solution-feature">
+                    <span class="feature-icon">🔒</span>
+                    <h3 class="feature-title">Bank-Level Security</h3>
+                    <p class="feature-description">
+                        Built-in VPN encryption, no tracking, no blocks. 
+                        Your browsing is private and secure everywhere.
+                    </p>
+                </div>
+                
+                <div class="solution-feature">
+                    <span class="feature-icon">📞</span>
+                    <h3 class="feature-title">Home-Quality Calls</h3>
+                    <p class="feature-description">
+                        Advanced VoIP technology ensures perfect call quality 
+                        even from Mount Everest.
+                    </p>
+                </div>
+                
+                <div class="solution-feature">
+                    <span class="feature-icon">🎯</span>
+                    <h3 class="feature-title">Manage From The App</h3>
+                    <p class="feature-description">
+                        All plans, all numbers, all settings - from one place. 
+                        As simple as sending a WhatsApp message.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="social-proof">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "I spend $3,000+ annually on international connectivity. If this works as promised, 
+                    I'm saving thousands while getting better service. I can't wait to test this."
+                </p>
+                <div class="testimonial-author">- David Chen, Business Consultant (Beta Applicant #47)</div>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "As a digital nomad for 5 years, I've tried EVERYTHING. Local SIMs, roaming plans, 
+                    multiple devices... This could be the game-changer we've all been waiting for."
+                </p>
+                <div class="testimonial-author">- Sarah Martinez, Software Developer (Beta Applicant #156)</div>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "My team spends 40 hours monthly dealing with connectivity issues while traveling. 
+                    If this eliminates that pain, it's worth whatever they charge."
+                </p>
+                <div class="testimonial-author">- Marcus Johnson, VP Sales (Beta Applicant #89)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgency Section -->
+    <section class="urgency-section">
+        <div class="container">
+            <div class="urgency-content">
+                <h2 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 20px;">
+                    ⚠️ Beta Launch Coming - Only 1,000 Early Users
+                </h2>
+                
+                <p style="font-size: 1.3rem; margin-bottom: 25px;">
+                    We're hand-selecting <span style="background: rgba(0,0,0,0.3); padding: 5px 15px; border-radius: 10px; font-weight: 900;">1,000 digital travelers</span> for exclusive beta access
+                </p>
+                
+                <div class="countdown-timer">
+                    ⏰ 23:47:12
+                </div>
+                
+                <p style="font-size: 1.1rem; margin-top: 20px;">
+                    Beta users get 6 months FREE + locked-in pricing for life<br>
+                    <strong>Once we hit 1,000 - the waitlist closes until public launch</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta" id="get-started">
+        <div class="container">
+            <h2 style="font-size: 2.8rem; font-weight: 800; margin-bottom: 30px;">
+                Ready to Be Among the First 1,000?
+            </h2>
+            
+            <p style="font-size: 1.2rem; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.9;">
+                We're looking for 1,000 digital travelers who are tired of telecom games. 
+                Join the exclusive beta and get 6 months free + lifetime insider pricing.
+            </p>
+            
+            <a href="#" class="cta-primary" style="font-size: 1.4rem; padding: 20px 50px; margin: 15px;">
+                🚀 Reserve Your Beta Spot Now
+            </a>
+            
+            <br>
+            
+            <a href="#" class="cta-secondary">
+                📋 See Full Beta Benefits
+            </a>
+            
+            <a href="#" class="cta-secondary">
+                💬 Questions? Talk to Founder
+            </a>
+            
+            <div style="margin-top: 40px; font-size: 0.9rem; opacity: 0.7;">
+                <p>✅ 6 months completely FREE for beta users</p>
+                <p>✅ Lifetime pricing locked in (never increases)</p>
+                <p>✅ Direct access to founding team</p>
+                <p>✅ Shape the product with your feedback</p>
+                <p>✅ Join before we go public and prices jump</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Countdown timer animation
+        function updateCountdown() {
+            const countdownEl = document.querySelector('.countdown-timer');
+            if (!countdownEl) return;
+            
+            // Get current time
+            let timeLeft = {
+                hours: 23,
+                minutes: 47,
+                seconds: 12
+            };
+            
+            // Decrease by one second
+            timeLeft.seconds--;
+            
+            if (timeLeft.seconds < 0) {
+                timeLeft.seconds = 59;
+                timeLeft.minutes--;
+                
+                if (timeLeft.minutes < 0) {
+                    timeLeft.minutes = 59;
+                    timeLeft.hours--;
+                }
+            }
+            
+            // Format with leading zeros
+            const formattedTime = 
+                `${String(timeLeft.hours).padStart(2, '0')}:${String(timeLeft.minutes).padStart(2, '0')}:${String(timeLeft.seconds).padStart(2, '0')}`;
+            
+            countdownEl.textContent = `⏰ ${formattedTime}`;
+            
+            // Store the current time for next iteration
+            countdownEl.dataset.hours = timeLeft.hours;
+            countdownEl.dataset.minutes = timeLeft.minutes;
+            countdownEl.dataset.seconds = timeLeft.seconds;
+        }
+        
+        // Initialize countdown from current display
+        function initCountdown() {
+            const countdownEl = document.querySelector('.countdown-timer');
+            if (!countdownEl) return;
+            
+            countdownEl.dataset.hours = "23";
+            countdownEl.dataset.minutes = "47";  
+            countdownEl.dataset.seconds = "12";
+            
+            setInterval(() => {
+                let hours = parseInt(countdownEl.dataset.hours);
+                let minutes = parseInt(countdownEl.dataset.minutes);
+                let seconds = parseInt(countdownEl.dataset.seconds);
+                
+                seconds--;
+                
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                        
+                        if (hours < 0) {
+                            hours = 23;
+                            minutes = 59;
+                            seconds = 59;
+                        }
+                    }
+                }
+                
+                countdownEl.dataset.hours = hours;
+                countdownEl.dataset.minutes = minutes;
+                countdownEl.dataset.seconds = seconds;
+                
+                const formattedTime = 
+                    `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(
